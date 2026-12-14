@@ -35,6 +35,18 @@ export function ProjectArt({ project }: { project: Project }) {
   return (
     <div className={'project-art art-' + project.id}>
       <div className="art-grid" aria-hidden="true" />
+      {project.id === 'floodai' && <svg className="river-sketch" viewBox="0 0 480 360" fill="none" aria-hidden="true">
+        {Array.from({ length: 23 }, (_, i) => (
+          <path key={i} d="M380 -60C440 100 55 40 232 171S25 260 96 430"
+            transform={'translate(' + (i - 11) * 17 + ' 0)'} stroke="currentColor"
+            strokeWidth={i === 11 ? 9 : 1} opacity={i === 11 ? 1 : 0.48 - Math.abs(i - 11) * 0.034}/>
+        ))}
+        {[[232, 171], [350, 27], [108, 315]].map(([cx, cy]) =>
+          <g key={cx} transform={'translate(' + cx + ' ' + cy + ')'}>
+            <circle r="23" stroke="currentColor" opacity=".55"/>
+            <circle r="11" fill="#103d38" stroke="currentColor" strokeWidth="4"/>
+          </g>)}
+      </svg>}
       {project.id === 'fitnesscoach' && <>
         <div className="pose-diagram"><PoseSketch/><span>18 joints / 60 frames</span></div>
         {first && <Screen image={first} className="fitness-screen" />}
