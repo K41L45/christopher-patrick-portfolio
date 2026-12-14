@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import type { KeyboardEvent } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Focus, ScanBarcode, Ticket } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Focus, Github, ScanBarcode, Ticket, Waves } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { projects } from '../data/projects'
-import { Reveal, TechList } from '../components/Shared'
+import { ExternalLink, Reveal, TechList } from '../components/Shared'
 import { ProjectArt } from '../components/ProjectArt'
 
-const icons = { fitnesscoach: Focus, eatsafe: ScanBarcode, trionda: Ticket }
+const icons = { fitnesscoach: Focus, eatsafe: ScanBarcode, trionda: Ticket, floodai: Waves }
 
 export function ProjectCarousel({ index, select }: { index: number; select: (index: number) => void }) {
   const reduced = useReducedMotion()
@@ -33,7 +33,7 @@ export function ProjectCarousel({ index, select }: { index: number; select: (ind
           <div className="section-head">
             <h2 id="projects-title" className="display-heading">Selected projects<span>.</span></h2>
             <div className="carousel-controls">
-              <span className="counter" aria-hidden="true">{String(index + 1).padStart(2, '0')} <span>/</span> 03</span>
+              <span className="counter" aria-hidden="true">{String(index + 1).padStart(2, '0')} <span>/</span> {String(projects.length).padStart(2, '0')}</span>
               <button className="icon-button" aria-label="Previous project" aria-disabled={index === 0} onClick={() => move(index - 1)}><ArrowLeft size={19}/></button>
               <button className="icon-button" aria-label="Next project" aria-disabled={index === projects.length - 1} onClick={() => move(index + 1)}><ArrowRight size={19}/></button>
             </div>
@@ -61,9 +61,14 @@ export function ProjectCarousel({ index, select }: { index: number; select: (ind
                         <h3>{project.name}</h3>
                         <p className="slide-summary">{project.overview}</p>
                         <TechList items={project.stack.slice(0, 3)}/>
-                        <a className="study-link" draggable="false" href={'#project/' + project.id} aria-label={'Read ' + project.name + ' case study'}>
-                          <BookOpen size={17}/>Read case study
-                        </a>
+                        <div className="slide-actions">
+                          <a className="study-link" draggable="false" href={'#project/' + project.id} aria-label={'Read ' + project.name + ' case study'}>
+                            <BookOpen size={17}/>Read case study
+                          </a>
+                          {project.id === 'floodai' && <ExternalLink className="icon-button" href={project.repo} aria-label="FloodAI on GitHub" title="GitHub">
+                            <Github size={18}/>
+                          </ExternalLink>}
+                        </div>
                       </div>
                     </div>
                   })}

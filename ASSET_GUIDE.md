@@ -95,3 +95,9 @@ For more screenshots, add `extra-NN-description.ext` directly inside **any proje
 Open the project, check the cover, then select a gallery image. Left/right move between available screenshots; Escape closes the viewer. Zoom allows inspection and panning of the full original. For a video, check the poster, play, seek, pause, and captions if supplied. If a listed file still appears missing, check its folder, lowercase basename, real format, and whether you rebuilt the static copy. An unreadable image or unsupported video gets a recovery message instead of a broken media control.
 
 The slot catalog and discovery rules live in [media.ts](src/data/media.ts). Normal additions, replacements, and extra screenshots require no code changes.
+
+### FloodAI
+
+[deflood-dashboard.png](public/assets/portfolio/floodai/screenshots/deflood-dashboard.png) is the supplied 1908 × 936 browser capture. The preview and lightbox use `.dashboard-crop` in `src/styles/projects.css` to hide the top 71 pixels and rightmost 22 pixels. Adjust those dimensions if the original changes.
+
+[status-reliability.png](public/assets/portfolio/floodai/status-reliability.png) is the original [city status calibration chart](https://github.com/h4kua/FloodAI/blob/75f9aa112620b628ddc204b90cdeb77927d0bfa4/artifacts/reports/figures/status_reliability.png). Keep the full square plot and legend visible. The cover is an illustrative SVG in ProjectArt.tsx.

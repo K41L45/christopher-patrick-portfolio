@@ -1,4 +1,4 @@
-export type ProjectId = 'fitnesscoach' | 'eatsafe' | 'trionda'
+export type ProjectId = 'fitnesscoach' | 'eatsafe' | 'trionda' | 'floodai'
 
 interface Note {
   title: string
@@ -89,6 +89,29 @@ export const projects: Project[] = [
     decisions: [
       { title: 'One connection per booking', body: 'Opening a connection in each data-access object (DAO) would split a booking across transactions. I added DAO constructors that accept the same JDBC connection, so related changes commit or roll back together.' },
       { title: 'Separate coordination from queries', body: 'I used a Facade to coordinate the booking and DAOs to execute individual queries. The project also uses Singleton, Template Method, Factory Method, Strategy, Observer, and Decorator.' },
+    ],
+  },
+  {
+    id: 'floodai',
+    name: 'FloodAI',
+    category: 'Applied ML · Team project',
+    headline: 'Reading Jakarta’s flood risk.',
+    overview: 'Jakarta residents can check today’s flood risk, explore river gauges on a map and plan routes around flood-prone areas.',
+    role: 'Team project · Model training',
+    stack: ['Python', 'XGBoost', 'React', 'FastAPI', 'Leaflet', 'Supabase'],
+    repo: 'https://github.com/h4kua/FloodAI',
+    demo: 'https://deflood.vercel.app/',
+    problem: 'A single river gauge tells residents little about flooding elsewhere in Jakarta. Rainfall, river levels and local flood history each tell part of the story.',
+    solution: 'The team built deFlood.ai to combine these signals into a citywide risk level. Residents can also review past conditions and submit local flood reports.',
+    contribution: 'I helped train models using several of the project’s datasets. The wider team built the forecasting system and web application.',
+    workflow: [
+      { title: 'Estimate district risk', body: 'The training pipeline pairs NASA IMERG satellite rainfall and seasonal features with BPBD flood records. XGBoost estimates daily flood probability for 42 districts.' },
+      { title: 'Combine local signals', body: 'A second XGBoost model combines district estimates with readings from 14 river gauges, rainfall and time of day. Severe BMKG weather warnings can raise the citywide risk level.' },
+      { title: 'Publish the status', body: 'FastAPI serves the current assessment to a React dashboard with a Leaflet map. Supabase stores the decision history.' },
+    ],
+    decisions: [
+      { title: 'What do the results mean?', body: 'The model flagged a larger share of flood snapshots than gauge rules alone. The trade-off was more false alarms. Only 43% of the model’s alerts coincided with recorded flooding.' },
+      { title: 'Limitations', body: 'The team trained the models on earlier years, but included test years when calibrating daily probabilities. This overlap limits how well the results predict future performance. Citywide risk also cannot tell residents whether a specific street is passable.' },
     ],
   },
 ]

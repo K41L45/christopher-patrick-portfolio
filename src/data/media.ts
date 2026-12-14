@@ -5,7 +5,10 @@ const imageFormats = ['png', 'jpg', 'jpeg', 'webp', 'avif']
 
 // A keys-only Vite glob: index filenames, not file contents. Nothing probes
 // missing URLs or imports large originals into the JavaScript bundle.
-const filenames = Object.keys(import.meta.glob('/public/assets/portfolio/*/*.{png,jpg,jpeg,webp,avif,mp4,webm,vtt}'))
+const filenames = Object.keys(import.meta.glob([
+  '/public/assets/portfolio/*/*.{png,jpg,jpeg,webp,avif,mp4,webm,vtt}',
+  '/public/assets/portfolio/floodai/screenshots/*.png',
+]))
   .map(path => path.slice(('/public' + root).length))
 const present = new Set(filenames)
 
@@ -22,6 +25,10 @@ function picture(file: string, caption: string, alt: string, fallback?: Pick<Ima
   const chosen = [file, ...imageFormats.map(ext => stem + '.' + ext)].find(name => present.has(name))
   return { file, caption, alt, ...(chosen ? { src: root + chosen } : fallback) }
 }
+
+export const floodDashboard = picture('floodai/screenshots/deflood-dashboard.png',
+  'deFlood.ai — Jakarta flood monitoring dashboard',
+  'Map of Jakarta showing river gauge status, regional rainfall and temperatures, with a legend for flood alerts.')
 
 export const portraits = {
   primary: picture('portraits/profile.jpg', 'Professional portrait', 'Portrait of Christopher Patrick', {
@@ -64,7 +71,7 @@ function demo(id: ProjectId, name: string, playbackMp4?: string): DemoMedia {
     sources: sources.map(file => root + file),
     poster: picture('thumbnails/' + id + '-demo.jpg', 'Video thumbnail', name + ' demo preview'),
     captions: present.has(track) ? root + track : undefined,
-    optional: id === 'trionda',
+    optional: id === 'trionda' || id === 'floodai',
   }
 }
 
@@ -116,6 +123,11 @@ export const projectMedia: Record<ProjectId, ProjectMedia> = {
       picture('eatsafe/extra-01-nutriai-chat.png', 'NutriAI chat', 'NutriAI chat in EatSafe'),
     ]),
     demo: demo('eatsafe', 'EatSafe', 'videos/eatsafe-demo-inline.mp4'),
+  },
+  floodai: {
+    images: [picture('floodai/status-reliability.png', 'Predicted vs. observed flood probability',
+      'Jakarta flood probability calibration curves for four methods. The served model has an expected calibration error of 0.08.')],
+    demo: demo('floodai', 'FloodAI'),
   },
   trionda: {
     images: [
